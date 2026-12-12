@@ -1,0 +1,63 @@
+:root {
+  /* Fluid scaling inspired by two26.studio */
+  --size-unit: 16;
+  --size-container-ideal: 1440;
+  --size-container-min: 992px;
+  --size-container-max: 1920px;
+  --size-container: clamp(var(--size-container-min), 100vw, var(--size-container-max));
+  --size-font: calc(var(--size-container) / (var(--size-container-ideal) / var(--size-unit)));
+
+  /* 2ofUs Brand Palette: Jet Black, Hot Pink, Chartreuse */
+  --bg-jet: #0a0a0c;
+  --bg-jet-elevated: #141418;
+  --bg-jet-card: #191920;
+  --bg-cream: #f8f4ee;
+  --bg-blush: #fbe7f0;
+
+  --pink: #ff2e8b;
+  --pink-hover: #ff147d;
+  --pink-soft: rgba(255, 46, 139, 0.14);
+  --chartreuse: #d8ff00;
+  --chartreuse-dim: rgba(216, 255, 0, 0.16);
+
+  --ink-light: #f7f4ef;
+  --ink-muted: #a1a1b0;
+  --ink-dark: #0a0a0c;
+  --ink-dark-muted: #52525b;
+
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --border-light: rgba(10, 10, 12, 0.12);
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media screen and (max-width: 991px) {
+  :root {
+    --size-container-ideal: 834;
+    --size-container-min: 768px;
+    --size-container-max: 991px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --size-container-ideal: 550;
+    --size-container-min: 480px;
+    --size-container-max: 767px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  :root {
+    --size-container-ideal: 390;
+    --size-container-min: 320px;
+    --size-container-max: 479px;
+  }
+}

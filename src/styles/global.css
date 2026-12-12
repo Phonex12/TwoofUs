@@ -1,0 +1,464 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-jet);
+  color: var(--ink-light);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: clamp(15px, var(--size-font), 18px);
+  line-height: 1.55;
+  background-color: var(--bg-jet);
+  color: var(--ink-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--chartreuse);
+  color: var(--ink-dark);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Custom Cursor Hide on Fine Pointer Desktop when Active */
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Background Grain/Halftone replaced by InteractiveDotGrid canvas */
+.bg-grain {
+  position: relative;
+}
+
+.bg-halftone {
+  position: relative;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--chartreuse));
+  z-index: 10000;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  font-weight: 900;
+}
+
+.font-mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.container {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+/* Tilted Studio Pills (two26.studio signature motif) */
+.tilted-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.42em 1.05em;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.tilted-pill--chartreuse {
+  background: var(--chartreuse);
+  color: var(--ink-dark);
+}
+
+.tilted-pill--pink {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.tilted-pill--dark {
+  background: var(--ink-dark);
+  color: var(--ink-light);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Primary Pill CTA with Sweep Fill & Animated Arrow */
+.cta-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-dark);
+  color: var(--ink-light);
+  border: 1.5px solid var(--pink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.28s ease;
+}
+
+.cta-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s var(--ease-out-expo);
+  z-index: 0;
+}
+
+.cta-pill:hover::before {
+  transform: scaleX(1);
+}
+
+.cta-pill:hover {
+  transform: translateY(-2px);
+}
+
+.cta-pill__label,
+.cta-pill__badge {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-pill__badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.cta-pill:hover .cta-pill__badge {
+  background: var(--chartreuse);
+  color: var(--ink-dark);
+  transform: rotate(45deg);
+}
+
+.cta-pill--chartreuse {
+  background: var(--chartreuse);
+  color: var(--ink-dark);
+  border-color: var(--chartreuse);
+}
+
+.cta-pill--chartreuse::before {
+  background: #ffffff;
+}
+
+.cta-pill--chartreuse .cta-pill__badge {
+  background: var(--ink-dark);
+  color: var(--chartreuse);
+}
+
+.cta-pill--chartreuse:hover .cta-pill__badge {
+  background: var(--pink);
+  color: #ffffff;
+}
+
+/* Header Nav Pill with SVG Scribble Hover (two26.studio signature) */
+.nav-scribble-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-scribble-link.is-active {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+
+.nav-scribble-link .scribble-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--pink);
+  z-index: 0;
+}
+
+.nav-scribble-link .scribble-path {
+  stroke-dasharray: 230;
+  stroke-dashoffset: 230;
+  stroke-width: 0;
+  transition: stroke-dashoffset 0.42s var(--ease-out-expo), stroke-width 0.2s ease;
+}
+
+.nav-scribble-link:hover .scribble-path {
+  stroke-dashoffset: 0;
+  stroke-width: 24;
+}
+
+.nav-scribble-link span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Preloader */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--bg-jet);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: opacity 0.55s var(--ease-out-expo), visibility 0.55s ease;
+}
+
+.preloader-overlay.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 900;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.preloader-stroke-anim {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: drawStroke 1.1s var(--ease-out-expo) forwards;
+}
+
+/* Organic Blob Float */
+@keyframes organicDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(24px, -18px, 0) scale(1.06) rotate(4deg);
+  }
+  66% {
+    transform: translate3d(-16px, 14px, 0) scale(0.96) rotate(-3deg);
+  }
+}
+
+@keyframes organicDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-28px, 22px, 0) scale(1.08) rotate(-6deg);
+  }
+}
+
+.organic-float-a {
+  animation: organicDriftA 14s ease-in-out infinite;
+}
+
+.organic-float-b {
+  animation: organicDriftB 18s ease-in-out infinite;
+}
+
+/* Marquee Track */
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Selected Works 3D Clip-Mask Card & Hot Pink Brush Stroke Fill -> Masked Image Reveal */
+.work-card-mask {
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  perspective: 1100px;
+}
+
+.work-card-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--bg-jet-card);
+}
+
+.work-card-img-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.work-card-link:hover .work-card-img-base {
+  transform: scale(1.03);
+}
+
+.work-pink-stroke-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.work-mask-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+/* Testimonial Stacked Deck */
+.testimonial-deck {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.testimonial-deck-card {
+  grid-area: 1 / 1;
+  transition: transform 0.5s var(--ease-out-expo), opacity 0.4s ease;
+}
+
+/* THINK BIG Magnifier Character Styles */
+.think-big-wrap {
+  display: inline-flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 12;
+  cursor: zoom-in;
+  padding: 6px 14px;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.think-big-char {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, text-shadow;
+  transition: transform 0.22s var(--ease-out-expo), text-shadow 0.22s ease;
+}
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Responsive Utility Tweaks */
+@media (max-width: 1180px) {
+  .hide-compact-desktop {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
