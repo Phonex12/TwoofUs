@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const DEFAULT_SITE_URL = 'https://twoofus.vercel.app';
+export const DEFAULT_SITE_URL = 'https://twoof-us-nerd.vercel.app';
 export const DEFAULT_OG_IMAGE = '/images/hero-collage.jpg';
 
 function getOrigin() {
