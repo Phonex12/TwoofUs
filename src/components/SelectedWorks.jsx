@@ -131,8 +131,11 @@ export function ProjectCard({ project, index = 0 }) {
           <div className="work-card-img-wrap">
             <img
               src={project.cover_image}
-              alt={project.title}
+              alt={`${project.title} — ${project.category} case study by 2ofUs`}
+              width="600"
+              height="750"
               loading="lazy"
+              decoding="async"
               className="work-card-img-base"
             />
 

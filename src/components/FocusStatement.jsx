@@ -100,6 +100,7 @@ export default function FocusStatement() {
 
         <div style={{ position: 'relative', display: 'inline-block', width: '100%' }}>
           <p
+            aria-label={statement}
             style={{
               fontFamily: 'var(--font-body)',
               fontWeight: 700,
@@ -112,7 +113,7 @@ export default function FocusStatement() {
             }}
           >
             {chars.map((ch, idx) => (
-              <span key={idx} className="focus-char">
+              <span key={idx} className="focus-char" aria-hidden="true">
                 {ch}
               </span>
             ))}

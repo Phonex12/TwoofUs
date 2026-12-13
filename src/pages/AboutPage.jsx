@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { DEFAULT_SITE_URL, usePageMeta } from '../utils/seo';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,8 +59,39 @@ export default function AboutPage() {
   const [ruleProgress, setRuleProgress] = useState(35);
   const rulesRef = useRef(null);
 
+  const aboutJsonLd = useMemo(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : DEFAULT_SITE_URL;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          name: 'About 2ofUs Creative Digital Studio',
+          url: `${origin}/about`,
+          description:
+            'Learn about 2ofUs, an independent creative studio building brand strategy, brand identity, custom websites, and digital experiences for small businesses.',
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'About Us', item: `${origin}/about` },
+          ],
+        },
+      ],
+    };
+  }, []);
+
+  usePageMeta({
+    title: 'About Us — 2ofUs Independent Brand & Web Design Studio',
+    description:
+      'Meet 2ofUs: a focused creative digital studio crafting brand strategy, brand identity, custom websites, illustration, motion, and packaging for ambitious small businesses.',
+    path: '/about',
+    image: '/images/hero-collage.jpg',
+    jsonLd: aboutJsonLd,
+  });
+
   useEffect(() => {
-    document.title = 'About Us — 2ofUs Creative Digital Studio';
     window.scrollTo(0, 0);
   }, []);
 
@@ -123,7 +155,10 @@ export default function AboutPage() {
             <div style={{ borderRadius: 26, overflow: 'hidden', border: '2px solid var(--pink)', aspectRatio: '16 / 10' }}>
               <img
                 src="/images/hero-collage.jpg"
-                alt="2ofUs Studio Workspace"
+                alt="2ofUs Creative Digital Studio craft and design workspace"
+                width="960"
+                height="600"
+                decoding="async"
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
@@ -133,7 +168,7 @@ export default function AboutPage() {
                 <strong style={{ color: 'var(--chartreuse)' }}>2ofUs</strong> was created with a simple observation: neighborhood restaurants, independent salons, craft shops, and homegrown fashion labels pour their heart into their craft — yet their digital presence often looks outdated or buried inside generic directories.
               </p>
               <p style={{ fontSize: '1rem', lineHeight: 1.65, color: 'var(--ink-muted)', margin: '0 0 24px' }}>
-                We bridge experimental studio design with practical Indian small-business realities: WhatsApp-first communication, Google Maps clarity, mobile-fast menus, and custom-managed websites.
+                We bridge experimental studio design with practical small-business realities: WhatsApp-first communication, clear directions, mobile-fast menus, and custom-managed websites.
               </p>
               <button
                 type="button"

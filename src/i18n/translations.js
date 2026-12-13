@@ -12,7 +12,7 @@ export const translations = {
     },
     hero: {
       pill1: 'Independent Creative Studio',
-      pill2: 'India-First Local Brands',
+      pill2: 'Built for Small Businesses',
       pill3: 'No Cookie-Cutter Templates',
       headline: 'WE HELP SMALL BUSINESSES THINK BIG.',
       subtext:

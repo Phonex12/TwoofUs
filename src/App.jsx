@@ -17,11 +17,17 @@ import HomePage from './pages/HomePage';
 import WorkPage from './pages/WorkPage';
 import CaseStudyPage from './pages/CaseStudyPage';
 import AboutPage from './pages/AboutPage';
+import NotFoundPage from './pages/NotFoundPage';
+import { initOptionalAnalytics } from './utils/seo';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function AppShell() {
   const { registerLenis } = usePageTransition();
+
+  useEffect(() => {
+    initOptionalAnalytics();
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,7 +70,7 @@ function AppShell() {
         <Route path="/work" element={<WorkPage />} />
         <Route path="/work/:slug" element={<CaseStudyPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
       <StickyConversion />

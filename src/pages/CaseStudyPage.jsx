@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Layers, Monitor, Smartphone } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { TransitionLink } from '../context/TransitionContext';
 import { ProjectCard } from '../components/SelectedWorks';
+import { DEFAULT_SITE_URL, usePageMeta } from '../utils/seo';
 
 export default function CaseStudyPage() {
   const { slug } = useParams();
@@ -12,6 +13,47 @@ export default function CaseStudyPage() {
   const [related, setRelated] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const caseJsonLd = useMemo(() => {
+    if (!project) return null;
+    const origin = typeof window !== 'undefined' ? window.location.origin : DEFAULT_SITE_URL;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.intro,
+          url: `${origin}/work/${slug}`,
+          image: project.cover_image?.startsWith('http') ? project.cover_image : `${origin}${project.cover_image}`,
+          creator: {
+            '@type': 'Organization',
+            name: '2ofUs',
+          },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Work', item: `${origin}/work` },
+            { '@type': 'ListItem', position: 3, name: project.title, item: `${origin}/work/${slug}` },
+          ],
+        },
+      ],
+    };
+  }, [project, slug]);
+
+  usePageMeta({
+    title: project ? `${project.title} — 2ofUs Case Study` : 'Case Study — 2ofUs Creative Digital Studio',
+    description: project
+      ? project.intro
+      : 'Explore bespoke web design and branding case studies by 2ofUs Creative Digital Studio.',
+    path: `/work/${slug}`,
+    image: project?.cover_image || '/images/hero-collage.jpg',
+    type: 'article',
+    noindex: Boolean(error),
+    jsonLd: caseJsonLd,
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -26,7 +68,6 @@ export default function CaseStudyPage() {
       .then((data) => {
         setProject(data.project);
         setRelated(data.related || []);
-        document.title = `${data.project.title} — 2ofUs Case Study`;
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));

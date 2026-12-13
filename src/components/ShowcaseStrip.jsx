@@ -22,56 +22,63 @@ export default function ShowcaseStrip() {
       }}
     >
       <div className="marquee-track" style={{ gap: 20, alignItems: 'center' }}>
-        {doubled.map((slide, idx) => (
-          <div
-            key={`${slide.caption}-${idx}`}
-            style={{
-              width: 'clamp(210px, 56vw, 340px)',
-              aspectRatio: '4 / 5',
-              borderRadius: 24,
-              overflow: 'hidden',
-              position: 'relative',
-              flexShrink: 0,
-              border: '1px solid rgba(255,255,255,0.1)',
-              background: '#141418',
-            }}
-          >
-            {slide.type === 'video' ? (
-              <video
-                src={slide.src}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={slide.caption}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              />
-            ) : (
-              <img
-                src={slide.src}
-                alt={slide.caption}
-                loading="lazy"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-              />
-            )}
-            <span
-              className="font-mono-tag"
+        {doubled.map((slide, idx) => {
+          const isDuplicate = idx >= SLIDES.length;
+          return (
+            <div
+              key={`${slide.caption}-${idx}`}
+              aria-hidden={isDuplicate ? 'true' : undefined}
               style={{
-                position: 'absolute',
-                left: 12,
-                bottom: 12,
-                background: 'rgba(10,10,12,0.82)',
-                color: 'var(--chartreuse)',
-                padding: '4px 10px',
-                borderRadius: 999,
-                fontSize: '0.68rem',
+                width: 'clamp(210px, 56vw, 340px)',
+                aspectRatio: '4 / 5',
+                borderRadius: 24,
+                overflow: 'hidden',
+                position: 'relative',
+                flexShrink: 0,
+                border: '1px solid rgba(255,255,255,0.1)',
+                background: '#141418',
               }}
             >
-              {slide.caption}
-            </span>
-          </div>
-        ))}
+              {slide.type === 'video' ? (
+                <video
+                  src={slide.src}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={isDuplicate ? undefined : slide.caption}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              ) : (
+                <img
+                  src={slide.src}
+                  alt={isDuplicate ? '' : `${slide.caption} — 2ofUs Studio`}
+                  width="340"
+                  height="425"
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              )}
+              <span
+                className="font-mono-tag"
+                style={{
+                  position: 'absolute',
+                  left: 12,
+                  bottom: 12,
+                  background: 'rgba(10,10,12,0.82)',
+                  color: 'var(--chartreuse)',
+                  padding: '4px 10px',
+                  borderRadius: 999,
+                  fontSize: '0.68rem',
+                }}
+              >
+                {slide.caption}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

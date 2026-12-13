@@ -6,14 +6,19 @@ export default function Preloader() {
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
+    const alreadySeen = typeof sessionStorage !== 'undefined' && sessionStorage.getItem('2ofus_intro_seen') === '1';
+    if (reduced || alreadySeen) {
       setDone(true);
       setRemoved(true);
-      return;
+      return undefined;
     }
 
-    const t1 = setTimeout(() => setDone(true), 950);
-    const t2 = setTimeout(() => setRemoved(true), 1550);
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('2ofus_intro_seen', '1');
+    }
+
+    const t1 = setTimeout(() => setDone(true), 450);
+    const t2 = setTimeout(() => setRemoved(true), 950);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);

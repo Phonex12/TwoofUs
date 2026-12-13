@@ -298,11 +298,12 @@ export default function HeroSection() {
             >
               <video
                 src="/videos/hero-showcase.mp4"
+                poster="/images/hero-collage.jpg"
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="auto"
+                preload="metadata"
                 aria-label="2ofUs Studio creative craft showcase video"
                 style={{
                   width: '100%',

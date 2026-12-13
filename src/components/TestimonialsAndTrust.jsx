@@ -216,6 +216,10 @@ export default function TestimonialsAndTrust() {
                               <img
                                 src={t.photo_url}
                                 alt={t.author_name}
+                                width="48"
+                                height="48"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #FF2E8B' }}
                               />
                             ) : (
@@ -248,8 +252,11 @@ export default function TestimonialsAndTrust() {
                           <div style={{ borderRadius: 14, overflow: 'hidden', aspectRatio: '16 / 10', border: '1px solid rgba(255,46,139,0.25)' }}>
                             <img
                               src={t.project_screenshot_url}
-                              alt={t.project_name}
+                              alt={`${t.project_name} preview — 2ofUs Studio`}
+                              width="640"
+                              height="400"
                               loading="lazy"
+                              decoding="async"
                               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
                           </div>
