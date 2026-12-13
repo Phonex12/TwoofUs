@@ -20,13 +20,13 @@ export default function FaqSection() {
         className="container"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           gap: 'clamp(30px, 5vw, 60px)',
           alignItems: 'start',
         }}
       >
-        {/* Left Header + Playful Studio Mascot SVG (two26.studio inspiration) */}
-        <div style={{ position: 'sticky', top: 100 }}>
+        {/* Left Header + Playful Studio Mascot SVG */}
+        <div className="faq-sticky-col">
           <div className="font-mono-tag" style={{ color: 'var(--pink)', marginBottom: 8 }}>
             Frequently Asked Questions
           </div>
@@ -86,10 +86,10 @@ export default function FaqSection() {
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
                   style={{
-                    width: isOpen ? '82%' : '100%',
+                    width: isOpen ? 'min(88%, 100%)' : '100%',
                     textAlign: 'left',
-                    padding: '16px 22px',
-                    borderRadius: 999,
+                    padding: '15px 20px',
+                    borderRadius: 24,
                     border: isOpen ? '1.5px solid var(--pink)' : '1px solid rgba(10,10,12,0.12)',
                     background: isOpen ? '#FFFFFF' : '#EFE9E0',
                     color: '#0A0A0C',

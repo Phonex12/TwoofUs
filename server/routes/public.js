@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { db, logActivity } from '../db.js';
+import { insertEnquiryToSupabase, isSupabaseConfigured } from '../supabase.js';
 
 const router = express.Router();
 
@@ -129,7 +130,7 @@ const enquirySchema = z.object({
   website_hp: z.string().optional().default(''),
 });
 
-router.post('/enquiries', enquiryLimiter, (req, res) => {
+router.post('/enquiries', enquiryLimiter, async (req, res) => {
   const parsed = enquirySchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({
@@ -166,6 +167,37 @@ router.post('/enquiries', enquiryLimiter, (req, res) => {
   }
 
   const cleanedServices = data.services_selected.map(cleanText).filter(Boolean);
+  const payload = {
+    source: data.source,
+    business_name: cleanText(data.business_name),
+    business_type: cleanText(data.business_type),
+    city: cleanText(data.city),
+    existing_website: cleanText(data.existing_website),
+    services_selected: cleanedServices,
+    package_interest: cleanText(data.package_interest),
+    timeline: cleanText(data.timeline),
+    budget_range: cleanText(data.budget_range),
+    goals: cleanText(data.goals),
+    contact_name: cleanText(data.contact_name),
+    phone: cleanText(data.phone),
+    email: emailNorm,
+    submission_hash: hash,
+  };
+
+  let supabaseId = null;
+  let supabaseSynced = false;
+  if (isSupabaseConfigured()) {
+    try {
+      const sbRes = await insertEnquiryToSupabase(payload);
+      supabaseSynced = Boolean(sbRes.ok);
+      supabaseId = sbRes.id;
+    } catch (err) {
+      console.error('[Supabase Enquiry Sync Error]', err.message);
+      return res.status(502).json({
+        error: 'Could not save enquiry to Supabase right now. Please try again shortly.',
+      });
+    }
+  }
 
   const result = db
     .prepare(`
@@ -177,19 +209,19 @@ router.post('/enquiries', enquiryLimiter, (req, res) => {
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)
     `)
     .run(
-      data.source,
-      cleanText(data.business_name),
-      cleanText(data.business_type),
-      cleanText(data.city),
-      cleanText(data.existing_website),
+      payload.source,
+      payload.business_name,
+      payload.business_type,
+      payload.city,
+      payload.existing_website,
       JSON.stringify(cleanedServices),
-      cleanText(data.package_interest),
-      cleanText(data.timeline),
-      cleanText(data.budget_range),
-      cleanText(data.goals),
-      cleanText(data.contact_name),
-      cleanText(data.phone),
-      emailNorm,
+      payload.package_interest,
+      payload.timeline,
+      payload.budget_range,
+      payload.goals,
+      payload.contact_name,
+      payload.phone,
+      payload.email,
       data.checker_score,
       data.checker_answers ? JSON.stringify(data.checker_answers) : null,
       hash
@@ -197,12 +229,13 @@ router.post('/enquiries', enquiryLimiter, (req, res) => {
 
   logActivity(
     'new_enquiry',
-    `${cleanText(data.business_name)} (${cleanText(data.business_type)}) via ${data.source}`
+    `${payload.business_name} (${payload.business_type}) via ${payload.source}${supabaseSynced ? ' [Supabase]' : ''}`
   );
 
   return res.status(201).json({
     ok: true,
-    id: Number(result.lastInsertRowid),
+    id: supabaseId ?? Number(result.lastInsertRowid),
+    supabaseSynced,
     message: 'Enquiry received! Our team will review your business details and reply within 1 business day.',
   });
 });

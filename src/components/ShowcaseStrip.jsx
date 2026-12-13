@@ -1,11 +1,10 @@
 import React from 'react';
 
 const SLIDES = [
-  { img: '/images/hero-collage.jpg', caption: 'Brand & Digital Lab' },
-  { img: '/images/project-restaurant.jpg', caption: 'Hospitality & Digital Menus' },
-  { img: '/images/project-salon.jpg', caption: 'Salons & Appointment UX' },
-  { img: '/images/project-retail.jpg', caption: 'Boutique Retail Catalogues' },
-  { img: '/images/project-fashion.jpg', caption: 'Fashion Lookbooks & Drops' },
+  { type: 'video', src: '/videos/marquee-1.mp4', caption: 'Brand & Digital Lab' },
+  { type: 'image', src: '/images/project-restaurant.jpg', caption: 'Hospitality & Digital Menus' },
+  { type: 'video', src: '/videos/marquee-2.mp4', caption: 'Studio Motion & Craft' },
+  { type: 'image', src: '/images/marquee-brand.avif', caption: 'Boutique Identity & Design' },
 ];
 
 export default function ShowcaseStrip() {
@@ -27,21 +26,35 @@ export default function ShowcaseStrip() {
           <div
             key={`${slide.caption}-${idx}`}
             style={{
-              width: 'clamp(260px, 28vw, 400px)',
-              aspectRatio: idx % 2 === 0 ? '4 / 3' : '4 / 4.3',
+              width: 'clamp(210px, 56vw, 340px)',
+              aspectRatio: '4 / 5',
               borderRadius: 24,
               overflow: 'hidden',
               position: 'relative',
               flexShrink: 0,
               border: '1px solid rgba(255,255,255,0.1)',
+              background: '#141418',
             }}
           >
-            <img
-              src={slide.img}
-              alt={slide.caption}
-              loading="lazy"
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            />
+            {slide.type === 'video' ? (
+              <video
+                src={slide.src}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={slide.caption}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            ) : (
+              <img
+                src={slide.src}
+                alt={slide.caption}
+                loading="lazy"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            )}
             <span
               className="font-mono-tag"
               style={{

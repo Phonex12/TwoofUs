@@ -1,8 +1,11 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SiteProvider } from './context/SiteContext';
 import { I18nProvider } from './i18n/I18nContext';
+import { TransitionProvider, usePageTransition } from './context/TransitionContext';
 import Preloader from './components/Preloader';
 import InteractiveDotGrid from './components/InteractiveDotGrid';
 import CustomCursor from './components/CustomCursor';
@@ -10,66 +13,61 @@ import Navbar from './components/Navbar';
 import StickyConversion from './components/StickyConversion';
 import ContactOverlay from './components/ContactOverlay';
 import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import WorkPage from './pages/WorkPage';
+import CaseStudyPage from './pages/CaseStudyPage';
+import AboutPage from './pages/AboutPage';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
-const WorkPage = lazy(() => import('./pages/WorkPage'));
-const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const AdminPage = lazy(() => import('./pages/AdminPage'));
+gsap.registerPlugin(ScrollTrigger);
 
 function AppShell() {
-  const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const { registerLenis } = usePageTransition();
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || isAdmin) return undefined;
+    if (reduced) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      lerp: 0.045,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.45,
+      touchMultiplier: 0.75,
+      syncTouch: true,
+      syncTouchLerp: 0.06,
     });
 
-    let rafId = 0;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    registerLenis(lenis);
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
     };
-    rafId = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
+      lenis.off('scroll', ScrollTrigger.update);
+      registerLenis(null);
       lenis.destroy();
     };
-  }, [isAdmin]);
+  }, [registerLenis]);
 
   return (
     <>
-      {!isAdmin && <InteractiveDotGrid />}
-      {!isAdmin && <Preloader />}
-      {!isAdmin && <CustomCursor />}
+      <InteractiveDotGrid />
+      <Preloader />
+      <CustomCursor />
       <Navbar />
-      <Suspense
-        fallback={
-          <div style={{ minHeight: '90svh', display: 'grid', placeItems: 'center', background: 'var(--bg-jet)' }}>
-            <span className="font-mono-tag" style={{ color: 'var(--chartreuse)' }}>
-              Loading 2ofUs...
-            </span>
-          </div>
-        }
-      >
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/work/:slug" element={<CaseStudyPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </Suspense>
-      {!isAdmin && <Footer />}
-      {!isAdmin && <StickyConversion />}
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/work" element={<WorkPage />} />
+        <Route path="/work/:slug" element={<CaseStudyPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+      <Footer />
+      <StickyConversion />
       <ContactOverlay />
     </>
   );
@@ -80,7 +78,9 @@ export default function App() {
     <I18nProvider>
       <SiteProvider>
         <BrowserRouter>
-          <AppShell />
+          <TransitionProvider>
+            <AppShell />
+          </TransitionProvider>
         </BrowserRouter>
       </SiteProvider>
     </I18nProvider>

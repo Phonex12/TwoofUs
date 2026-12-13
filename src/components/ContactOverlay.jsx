@@ -5,13 +5,11 @@ import {
   CheckCircle2,
   Loader2,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   X,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
-import { INDIAN_CITIES } from '../i18n/translations';
 
 const BUSINESS_TYPES = [
   'Restaurants & Cafés',
@@ -34,7 +32,6 @@ const SERVICE_OPTIONS = [
 ];
 
 const TIMELINES = ['As soon as possible', 'Within 2–4 weeks', '1–2 months', 'Just exploring options'];
-const BUDGETS = ['Under ₹25,000', '₹25,000 – ₹60,000', '₹60,000 – ₹1,20,000', '₹1,20,000+', 'Need guidance'];
 
 export default function ContactOverlay() {
   const { contactOpen, contactPrefill, closeContact, settings, buildWhatsAppUrl } = useSite();
@@ -47,12 +44,12 @@ export default function ContactOverlay() {
     source: 'contact_form',
     business_name: '',
     business_type: 'Restaurants & Cafés',
-    city: 'Mumbai',
+    city: '',
     existing_website: '',
     services_selected: ['Custom Website'],
     package_interest: '',
     timeline: 'Within 2–4 weeks',
-    budget_range: 'Need guidance',
+    budget_range: '',
     goals: '',
     contact_name: '',
     phone: '',
@@ -252,7 +249,7 @@ export default function ContactOverlay() {
           zIndex: 2,
           flex: 1,
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
           gap: 'clamp(28px, 4vw, 56px)',
           alignItems: 'center',
           paddingTop: 16,
@@ -317,15 +314,6 @@ export default function ContactOverlay() {
             >
               <Mail size={18} color="#D8FF00" />
               <span>{settings.email}</span>
-            </a>
-            <a
-              href={settings.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: 600, color: '#FFFFFF' }}
-            >
-              <MapPin size={18} color="#D8FF00" />
-              <span>{settings.city}</span>
             </a>
           </div>
         </div>
@@ -487,20 +475,17 @@ export default function ContactOverlay() {
                     </select>
                   </label>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
                     <label style={labelStyle}>
                       <span>City *</span>
-                      <select
-                        value={INDIAN_CITIES.includes(form.city) ? form.city : 'Other Indian City'}
+                      <input
+                        type="text"
+                        placeholder="Your city"
+                        value={form.city}
                         onChange={(e) => setForm({ ...form, city: e.target.value })}
                         style={inputStyle}
-                      >
-                        {INDIAN_CITIES.map((c) => (
-                          <option key={c} value={c}>
-                            {c}
-                          </option>
-                        ))}
-                      </select>
+                        required
+                      />
                     </label>
                     <label style={labelStyle}>
                       <span>Existing Website / IG (optional)</span>
@@ -546,56 +531,26 @@ export default function ContactOverlay() {
                       );
                     })}
                   </div>
-
-                  <label style={{ ...labelStyle, marginTop: 16 }}>
-                    <span>Package Interest (optional)</span>
-                    <select
-                      value={form.package_interest}
-                      onChange={(e) => setForm({ ...form, package_interest: e.target.value })}
-                      style={inputStyle}
-                    >
-                      <option value="">Not sure yet — recommend for me</option>
-                      <option value="STARTER">STARTER Package</option>
-                      <option value="GROWTH">GROWTH Package</option>
-                      <option value="COMPLETE">COMPLETE Package</option>
-                    </select>
-                  </label>
                 </div>
               )}
 
               {/* Step 3: Expectations */}
               {step === 3 && (
                 <div style={{ display: 'grid', gap: 14 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                    <label style={labelStyle}>
-                      <span>Preferred Timeline</span>
-                      <select
-                        value={form.timeline}
-                        onChange={(e) => setForm({ ...form, timeline: e.target.value })}
-                        style={inputStyle}
-                      >
-                        {TIMELINES.map((item) => (
-                          <option key={item} value={item}>
-                            {item}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label style={labelStyle}>
-                      <span>Estimated Budget (INR)</span>
-                      <select
-                        value={form.budget_range}
-                        onChange={(e) => setForm({ ...form, budget_range: e.target.value })}
-                        style={inputStyle}
-                      >
-                        {BUDGETS.map((b) => (
-                          <option key={b} value={b}>
-                            {b}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
+                  <label style={labelStyle}>
+                    <span>Preferred Timeline</span>
+                    <select
+                      value={form.timeline}
+                      onChange={(e) => setForm({ ...form, timeline: e.target.value })}
+                      style={inputStyle}
+                    >
+                      {TIMELINES.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
                   <label style={labelStyle}>
                     <span>What are you hoping to achieve?</span>

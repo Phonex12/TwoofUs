@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { TransitionLink } from '../context/TransitionContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -115,8 +115,10 @@ export function ProjectCard({ project, index = 0 }) {
 
   return (
     <div className="work-card-reveal" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <Link
+      <TransitionLink
         to={`/work/${project.slug}`}
+        transitionColor={project.accent_color || '#FF2E8B'}
+        transitionLabel={project.title}
         className="work-card-link"
         data-cursor="VIEW PROJECT"
         onMouseEnter={handleEnter}
@@ -231,7 +233,7 @@ export function ProjectCard({ project, index = 0 }) {
               {project.title.slice(0, 2)}
             </div>
             <div>
-              <div className="font-display" style={{ fontSize: '1.85rem', color: '#F7F4EF', lineHeight: 0.95 }}>
+              <div className="font-display" style={{ fontSize: 'clamp(1.45rem, 4vw, 1.85rem)', color: '#F7F4EF', lineHeight: 0.95 }}>
                 {project.title}
               </div>
               <div className="font-mono-tag" style={{ color: 'var(--pink)', fontSize: '0.7rem', marginTop: 4 }}>
@@ -255,7 +257,7 @@ export function ProjectCard({ project, index = 0 }) {
             <ArrowUpRight size={18} />
           </span>
         </div>
-      </Link>
+      </TransitionLink>
     </div>
   );
 }
@@ -287,7 +289,7 @@ export default function SelectedWorks() {
     return () => ctx.revert();
   }, [projects.length]);
 
-  const featured = projects.slice(0, 4);
+  const featured = projects.slice(0, 3);
 
   return (
     <section
@@ -315,7 +317,7 @@ export default function SelectedWorks() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
             gap: 'clamp(24px, 3vw, 40px)',
           }}
         >
@@ -339,12 +341,17 @@ export default function SelectedWorks() {
             WE COULD KEEP GOING, BUT THERE&apos;S A WHOLE PAGE FOR THAT.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
-            <Link to="/work" className="cta-pill cta-pill--chartreuse" data-cursor="VIEW PROJECT">
+            <TransitionLink
+              to="/work"
+              transitionColor="#D8FF00"
+              className="cta-pill cta-pill--chartreuse"
+              data-cursor="VIEW PROJECT"
+            >
               <span className="cta-pill__label">Explore All Case Studies</span>
               <span className="cta-pill__badge">
                 <ArrowUpRight size={15} />
               </span>
-            </Link>
+            </TransitionLink>
             <button
               type="button"
               onClick={() => openContact({ source: 'contact_form' })}

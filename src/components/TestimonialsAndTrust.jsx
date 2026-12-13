@@ -1,16 +1,19 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { TransitionLink } from '../context/TransitionContext';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PILLARS = [
   {
@@ -35,23 +38,69 @@ const PILLARS = [
   },
   {
     title: 'Scalable digital solutions',
-    desc: 'Start lean with a Starter build and expand into full catalogues, CMS updates, or e-commerce as you grow.',
+    desc: 'Start lean with a focused flagship site and expand into full catalogues, CMS updates, or e-commerce as you grow.',
   },
 ];
 
 export default function TestimonialsAndTrust() {
   const { testimonials, settings, buildWhatsAppUrl } = useSite();
   const [activeCard, setActiveCard] = useState(0);
+  const [poppingIdx, setPoppingIdx] = useState(null);
+  const popTimerRef = useRef(null);
+  const pillarsRef = useRef(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.pillar-reveal-card', {
+        y: 36,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: pillarsRef.current,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    }, pillarsRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (popTimerRef.current) clearTimeout(popTimerRef.current);
+    };
+  }, []);
 
   const count = testimonials.length;
-  const nextCard = () => setActiveCard((i) => (i + 1) % Math.max(1, count));
-  const prevCard = () => setActiveCard((i) => (i - 1 + Math.max(1, count)) % Math.max(1, count));
+  const triggerPop = (nextIdx) => {
+    setActiveCard(nextIdx);
+    setPoppingIdx(null);
+    requestAnimationFrame(() => {
+      setPoppingIdx(nextIdx);
+      if (popTimerRef.current) clearTimeout(popTimerRef.current);
+      popTimerRef.current = setTimeout(() => setPoppingIdx(null), 650);
+    });
+  };
 
-  const rotations = [0, 5.5, -4.5, 6.8, -6];
+  const nextCard = () => triggerPop((activeCard + 1) % Math.max(1, count));
+  const prevCard = () => triggerPop((activeCard - 1 + Math.max(1, count)) % Math.max(1, count));
+
+  const stackTransforms = [
+    { x: 0, y: 0, rot: 0, scale: 1 },
+    { x: -6, y: 6, rot: -2.8, scale: 0.985 },
+    { x: 8, y: -10, rot: 3.6, scale: 0.975 },
+    { x: -8, y: -16, rot: -4.8, scale: 0.965 },
+  ];
 
   return (
     <>
-      {/* Stacked Testimonials Deck (two26.studio signature) */}
+      {/* Stacked Testimonials Deck */}
       <section
         style={{
           padding: 'clamp(72px, 9vw, 120px) 0',
@@ -64,7 +113,7 @@ export default function TestimonialsAndTrust() {
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: 38 }}>
             <div className="font-mono-tag" style={{ color: 'var(--pink)', marginBottom: 8 }}>
-              Outcomes &amp; Demo Walkthroughs
+              Studio Case Walkthroughs
             </div>
             <h2 className="font-display" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.5rem)', margin: 0 }}>
               CRAFTED FOR REAL IMPACT
@@ -76,36 +125,42 @@ export default function TestimonialsAndTrust() {
               style={{
                 background: 'var(--pink)',
                 borderRadius: 32,
-                padding: 'clamp(28px, 5vw, 56px) clamp(16px, 4vw, 40px)',
+                padding: 'clamp(42px, 6vw, 72px) clamp(16px, 4vw, 40px)',
                 position: 'relative',
                 overflow: 'hidden',
               }}
             >
-              <div className="testimonial-deck" style={{ minHeight: 370 }}>
+              <div className="testimonial-deck" style={{ minHeight: 'clamp(320px, 52vw, 390px)' }}>
                 {testimonials.map((t, idx) => {
                   const offset = (idx - activeCard + count) % count;
                   const zIndex = count - offset;
-                  const rot = offset === 0 ? 0 : rotations[offset % rotations.length];
-                  const translateY = offset * 8;
-                  const scale = offset === 0 ? 1 : Math.max(0.9, 1 - offset * 0.035);
+                  const pose = stackTransforms[offset % stackTransforms.length];
+                  const isTop = offset === 0;
+                  const isPopping = isTop && poppingIdx === idx;
 
                   return (
                     <article
                       key={t.id || idx}
-                      className="testimonial-deck-card"
+                      onClick={isTop ? nextCard : undefined}
+                      data-cursor={isTop ? 'NEXT' : undefined}
+                      title={isTop ? 'Click to view next review' : undefined}
+                      className={`testimonial-deck-card ${isPopping ? 'is-popping' : ''}`}
                       style={{
                         zIndex,
                         width: '100%',
                         maxWidth: 780,
                         background: '#FAF7F2',
                         color: '#0A0A0C',
-                        borderRadius: 24,
-                        padding: 'clamp(22px, 3.5vw, 34px)',
-                        border: '2px solid #0A0A0C',
-                        boxShadow: '0 22px 50px rgba(0,0,0,0.22)',
-                        transform: `translate3d(0, ${translateY}px, 0) rotate(${rot}deg) scale(${scale})`,
+                        borderRadius: 20,
+                        padding: 'clamp(24px, 3.8vw, 38px)',
+                        border: '1.5px solid #FF2E8B',
+                        boxShadow: isTop
+                          ? '0 24px 60px rgba(10,10,12,0.24)'
+                          : '0 10px 28px rgba(10,10,12,0.12)',
+                        transform: `translate3d(${pose.x}px, ${pose.y}px, 0) rotate(${pose.rot}deg) scale(${pose.scale})`,
                         opacity: offset > 3 ? 0 : 1,
-                        pointerEvents: offset === 0 ? 'auto' : 'none',
+                        pointerEvents: isTop ? 'auto' : 'none',
+                        cursor: isTop ? 'pointer' : 'default',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 14 }}>
@@ -122,8 +177,9 @@ export default function TestimonialsAndTrust() {
                           {t.is_sample ? 'SAMPLE STUDIO ILLUSTRATION' : 'VERIFIED CLIENT'} · {t.business_category}
                         </span>
                         {t.project_slug && (
-                          <Link
+                          <TransitionLink
                             to={`/work/${t.project_slug}`}
+                            onClick={(e) => e.stopPropagation()}
                             style={{
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -135,43 +191,61 @@ export default function TestimonialsAndTrust() {
                           >
                             <span>View {t.project_name}</span>
                             <ArrowUpRight size={14} />
-                          </Link>
+                          </TransitionLink>
                         )}
                       </div>
 
-                      <h3 style={{ fontSize: 'clamp(1.2rem, 2.2vw, 1.65rem)', fontWeight: 800, color: 'var(--pink)', margin: '0 0 16px', lineHeight: 1.25 }}>
+                      <h3 style={{ fontSize: 'clamp(1.25rem, 2.3vw, 1.7rem)', fontWeight: 800, color: 'var(--pink)', margin: '0 0 18px', lineHeight: 1.25, textAlign: 'center' }}>
                         {t.headline}
                       </h3>
 
                       <div
                         style={{
                           display: 'grid',
-                          gridTemplateColumns: t.project_screenshot_url ? 'repeat(auto-fit, minmax(220px, 1fr))' : '1fr',
-                          gap: 18,
+                          gridTemplateColumns: t.project_screenshot_url ? 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))' : '1fr',
+                          gap: 20,
                           alignItems: 'center',
                         }}
                       >
                         <div>
-                          <p style={{ margin: '0 0 16px', color: '#27272A', fontSize: '0.96rem', lineHeight: 1.6 }}>
+                          <p style={{ margin: '0 0 16px', color: '#27272A', fontSize: '0.98rem', lineHeight: 1.62 }}>
                             “{t.quote}”
                           </p>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            {t.photo_url && (
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                            {t.photo_url ? (
                               <img
                                 src={t.photo_url}
                                 alt={t.author_name}
-                                style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }}
+                                style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #FF2E8B' }}
                               />
+                            ) : (
+                              <div
+                                style={{
+                                  width: 44,
+                                  height: 44,
+                                  borderRadius: '50%',
+                                  background: '#FF2E8B',
+                                  color: '#FAF7F2',
+                                  display: 'grid',
+                                  placeItems: 'center',
+                                  fontFamily: 'var(--font-display)',
+                                  fontWeight: 900,
+                                  fontSize: '1.1rem',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {(t.author_name || '2U').slice(0, 2).toUpperCase()}
+                              </div>
                             )}
                             <div>
-                              <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{t.author_name}</div>
+                              <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--pink)' }}>{t.author_name}</div>
                               <div style={{ fontSize: '0.8rem', color: '#52525B' }}>{t.author_role}</div>
                             </div>
                           </div>
                         </div>
 
                         {t.project_screenshot_url && (
-                          <div style={{ borderRadius: 14, overflow: 'hidden', aspectRatio: '16 / 10', border: '1px solid rgba(10,10,12,0.12)' }}>
+                          <div style={{ borderRadius: 14, overflow: 'hidden', aspectRatio: '16 / 10', border: '1px solid rgba(255,46,139,0.25)' }}>
                             <img
                               src={t.project_screenshot_url}
                               alt={t.project_name}
@@ -234,6 +308,7 @@ export default function TestimonialsAndTrust() {
 
       {/* WHY BUSINESSES CHOOSE 2ofUs */}
       <section
+        ref={pillarsRef}
         style={{
           padding: 'clamp(72px, 9vw, 120px) 0',
           background: 'transparent',
@@ -254,13 +329,14 @@ export default function TestimonialsAndTrust() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 250px), 1fr))',
               gap: 18,
             }}
           >
             {PILLARS.map((p, i) => (
               <div
                 key={p.title}
+                className="pillar-reveal-card"
                 style={{
                   padding: 24,
                   borderRadius: 22,
@@ -322,14 +398,6 @@ export default function TestimonialsAndTrust() {
                 style={localChipStyle}
               >
                 <Phone size={15} color="#D8FF00" /> Call Now
-              </a>
-              <a
-                href={settings.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={localChipStyle}
-              >
-                <MapPin size={15} color="#FF2E8B" /> Google Maps
               </a>
             </div>
           </div>

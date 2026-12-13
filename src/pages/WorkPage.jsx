@@ -32,7 +32,7 @@ export default function WorkPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: 28,
             alignItems: 'end',
             marginBottom: 42,
@@ -83,7 +83,7 @@ export default function WorkPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
             gap: 'clamp(24px, 3vw, 38px)',
           }}
         >

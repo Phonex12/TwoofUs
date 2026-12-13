@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import bcrypt from 'bcryptjs';
 
-const dataDir = path.resolve(process.cwd(), 'server', 'data');
+const dataDir = process.env.VERCEL
+  ? path.join('/tmp', 'twoofus-data')
+  : path.resolve(process.cwd(), 'server', 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
@@ -146,18 +148,18 @@ export function seedDatabase() {
   const defaultSettings = {
     brandName: '2ofUs',
     tagline: 'SMALL BUSINESSES. BIG DIGITAL PRESENCE.',
-    whatsappNumber: '919820002260',
-    phoneDisplay: '+91 98200 02260',
+    whatsappNumber: '918793818185',
+    phoneDisplay: '+91 8793818185',
     email: 'hello@2ofus.studio',
-    city: 'Mumbai · Pune · Bengaluru · India',
+    city: 'Remote Creative Studio',
     studioHours: 'Mon–Sat · 10:00 – 19:00 IST',
     heroHeadline: 'WE HELP SMALL BUSINESSES THINK BIG.',
     heroSubtext:
       'Boutique branding, interactive websites, digital menus, and local visibility engineered for ambitious Indian businesses.',
     focusStatement:
-      'We believe local businesses deserve the same craft, strategy, and visual audacity as global brands. No templates. No bloat. Just work that turns walk-by traffic into loyal regulars.',
+      "We believe creative work needs focus. That's why we keep our team tight and our involvement high, so every project gets our full attention. We build brands from scratch or make them better.",
     footerHeadline: "Enough scrolling. Let's build yours.",
-    googleMapsUrl: 'https://maps.google.com/?q=Bandra+West+Mumbai+Maharashtra',
+    googleMapsUrl: '',
     instagramUrl: 'https://instagram.com/',
     linkedinUrl: 'https://linkedin.com/',
     showVerifiedLogos: 'false',
@@ -210,9 +212,9 @@ export function seedDatabase() {
         ]),
         desktop_preview_data: JSON.stringify({
           brand: 'Masala & Co.',
-          headline: 'Modern Mumbai Tapas & Filter Chai',
+          headline: 'Modern Tapas & Filter Chai',
           cta: 'Reserve Table via WhatsApp',
-          highlights: ['Live Digital Menu', 'Bandra West · Open till 11:30 PM', '4.8★ Google Maps Ready'],
+          highlights: ['Live Digital Menu', 'Open till 11:30 PM', '4.8★ Google Maps Ready'],
         }),
         mobile_preview_data: JSON.stringify({
           quickActions: ['View Menu', 'Book Table', 'Directions'],
@@ -258,7 +260,7 @@ export function seedDatabase() {
           brand: 'Bloom & Shear',
           headline: 'Precision Cuts, Gloss & Scalp Rituals',
           cta: 'Book Your Chair',
-          highlights: ['Transparent Service Menu', 'Instant Slot Request', 'Koregaon Park Studio'],
+          highlights: ['Transparent Service Menu', 'Instant Slot Request', 'Boutique Salon Studio'],
         }),
         mobile_preview_data: JSON.stringify({
           quickActions: ['Haircuts', 'Colour Bar', 'Book Now'],
@@ -304,7 +306,7 @@ export function seedDatabase() {
           brand: 'Kala Craft Market',
           headline: 'Small-Batch Ceramics & Brass Living',
           cta: 'Enquire on WhatsApp',
-          highlights: ['Filterable Catalogue', 'Direct Store Pickup', 'Indiranagar Flagship'],
+          highlights: ['Filterable Catalogue', 'Direct Store Pickup', 'Independent Flagship'],
         }),
         mobile_preview_data: JSON.stringify({
           quickActions: ['Tableware', 'Lighting', 'Visit Store'],
@@ -532,9 +534,9 @@ export function seedDatabase() {
         sort_order: 4,
       },
       {
-        question: 'Do you work with businesses across India or only one city?',
+        question: 'Do you work with businesses remotely or only locally?',
         answer:
-          'We work seamlessly with local businesses across Mumbai, Pune, Bengaluru, Delhi NCR, Jaipur, Hyderabad, and beyond via structured remote sprints.',
+          'We work seamlessly with local businesses anywhere via structured remote sprints and direct collaboration.',
         sort_order: 5,
       },
       {

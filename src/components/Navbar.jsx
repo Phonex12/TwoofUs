@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Menu, X } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { useI18n } from '../i18n/I18nContext';
+import { TransitionLink } from '../context/TransitionContext';
 
-function ScribbleNavLink({ to, children, active, onClick }) {
+function ScribbleNavLink({ to, children, active, onClick, transitionColor }) {
   return (
-    <Link
+    <TransitionLink
       to={to}
       onClick={onClick}
+      transitionColor={transitionColor}
       className={`nav-scribble-link ${active ? 'is-active' : ''}`}
       data-cursor="EXPLORE"
     >
@@ -27,7 +29,7 @@ function ScribbleNavLink({ to, children, active, onClick }) {
         />
       </svg>
       <span>{children}</span>
-    </Link>
+    </TransitionLink>
   );
 }
 
@@ -81,9 +83,8 @@ function BrandWordmark() {
 
 export default function Navbar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const { settings, openContact } = useSite();
-  const { locale, setLocale, availableLocales, t } = useI18n();
+  const { t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
 
@@ -105,17 +106,6 @@ export default function Navbar() {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, [location.pathname]);
-
-  const scrollToSection = (e, id) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    if (location.pathname !== '/') {
-      navigate(`/#${id}`);
-      return;
-    }
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <>
@@ -148,52 +138,29 @@ export default function Navbar() {
         >
           {/* Left Side */}
           {isCaseStudy ? (
-            <Link
+            <TransitionLink
               to="/work"
+              transitionColor="#D8FF00"
               className="nav-scribble-link"
               style={{ gap: 8, background: 'rgba(10,10,12,0.82)' }}
             >
               <ArrowLeft size={15} />
               <span>{t.nav.backToWork}</span>
-            </Link>
+            </TransitionLink>
           ) : (
             <div className="hide-mobile" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <ScribbleNavLink to="/work" active={location.pathname === '/work'}>
+              <ScribbleNavLink
+                to="/work"
+                transitionColor="#D8FF00"
+                active={location.pathname === '/work'}
+              >
                 {t.nav.work}
               </ScribbleNavLink>
-              <a
-                href="/#recommender"
-                onClick={(e) => scrollToSection(e, 'recommender')}
-                className="nav-scribble-link"
-                data-cursor="EXPLORE"
+              <ScribbleNavLink
+                to="/about"
+                transitionColor="#FF2E8B"
+                active={location.pathname === '/about'}
               >
-                <svg className="scribble-svg" viewBox="0 0 75 36" fill="none" preserveAspectRatio="none">
-                  <path
-                    className="scribble-path"
-                    d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>{t.nav.services}</span>
-              </a>
-              <a
-                href="/#pricing"
-                onClick={(e) => scrollToSection(e, 'pricing')}
-                className="nav-scribble-link"
-                data-cursor="EXPLORE"
-              >
-                <svg className="scribble-svg" viewBox="0 0 75 36" fill="none" preserveAspectRatio="none">
-                  <path
-                    className="scribble-path"
-                    d="M0 21.5571C0 21.5571 6.56744 2.8501 15.4762 4.44988C25.7691 6.2982 5.66141 21.3471 12.5002 29.1915C22.9246 41.1486 29.3907 -7.93025 42.4603 1.12139C53.3211 8.6432 27.1823 26.7575 37.6982 34.7461C50.754 44.6641 58.0718 -7.92618 67.2619 5.59531C72.4564 13.2381 57.9637 30.3713 67.2619 30.3713C70.8333 30.3713 75 19.753 75 19.753"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>{t.nav.pricing}</span>
-              </a>
-              <ScribbleNavLink to="/about" active={location.pathname === '/about'}>
                 {t.nav.about}
               </ScribbleNavLink>
             </div>
@@ -201,8 +168,9 @@ export default function Navbar() {
 
           {/* Center Brand Logo */}
           {!isCaseStudy && (
-            <Link
+            <TransitionLink
               to="/"
+              transitionColor="#FF2E8B"
               aria-label="2ofUs Home"
               style={{
                 display: 'inline-flex',
@@ -215,7 +183,7 @@ export default function Navbar() {
               }}
             >
               <BrandWordmark />
-            </Link>
+            </TransitionLink>
           )}
 
           {/* Right Side */}
@@ -235,42 +203,8 @@ export default function Navbar() {
                 whiteSpace: 'nowrap',
               }}
             >
-              <div style={{ color: 'var(--ink-light)', fontWeight: 600 }}>Mumbai · India</div>
+              <div style={{ color: 'var(--ink-light)', fontWeight: 600 }}>2ofUs Studio</div>
               <div>{settings.studioHours}</div>
-            </div>
-
-            {/* Localization Ready Switcher */}
-            <div
-              className="hide-mobile"
-              role="group"
-              aria-label="Language Selector"
-              style={{
-                display: 'inline-flex',
-                background: 'rgba(10,10,12,0.8)',
-                border: '1px solid rgba(255,255,255,0.14)',
-                borderRadius: 999,
-                padding: 3,
-              }}
-            >
-              {availableLocales.map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLocale(code)}
-                  style={{
-                    border: 'none',
-                    borderRadius: 999,
-                    padding: '4px 8px',
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    background: locale === code ? 'var(--chartreuse)' : 'transparent',
-                    color: locale === code ? 'var(--ink-dark)' : 'var(--ink-muted)',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {code.toUpperCase()}
-                </button>
-              ))}
             </div>
 
             <button
@@ -330,74 +264,33 @@ export default function Navbar() {
             gap: 14,
           }}
         >
-          <Link
+          <TransitionLink
             to="/"
+            transitionColor="#FF2E8B"
             onClick={() => setMobileOpen(false)}
             className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--ink-light)' }}
+            style={{ fontSize: 'clamp(2rem, 8vw, 2.6rem)', color: 'var(--ink-light)' }}
           >
             Home
-          </Link>
-          <Link
+          </TransitionLink>
+          <TransitionLink
             to="/work"
+            transitionColor="#D8FF00"
             onClick={() => setMobileOpen(false)}
             className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--ink-light)' }}
+            style={{ fontSize: 'clamp(2rem, 8vw, 2.6rem)', color: 'var(--ink-light)' }}
           >
             {t.nav.work}
-          </Link>
-          <a
-            href="/#recommender"
-            onClick={(e) => scrollToSection(e, 'recommender')}
-            className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--ink-light)' }}
-          >
-            {t.nav.services}
-          </a>
-          <a
-            href="/#demos"
-            onClick={(e) => scrollToSection(e, 'demos')}
-            className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--chartreuse)' }}
-          >
-            Demos
-          </a>
-          <a
-            href="/#pricing"
-            onClick={(e) => scrollToSection(e, 'pricing')}
-            className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--ink-light)' }}
-          >
-            {t.nav.pricing}
-          </a>
-          <Link
+          </TransitionLink>
+          <TransitionLink
             to="/about"
+            transitionColor="#FF2E8B"
             onClick={() => setMobileOpen(false)}
             className="font-display"
-            style={{ fontSize: '2.6rem', color: 'var(--ink-light)' }}
+            style={{ fontSize: 'clamp(2rem, 8vw, 2.6rem)', color: 'var(--ink-light)' }}
           >
             {t.nav.about}
-          </Link>
-
-          <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-            {availableLocales.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLocale(code)}
-                style={{
-                  border: '1px solid var(--border-dark)',
-                  borderRadius: 999,
-                  padding: '6px 14px',
-                  fontWeight: 700,
-                  background: locale === code ? 'var(--chartreuse)' : 'transparent',
-                  color: locale === code ? 'var(--ink-dark)' : 'var(--ink-light)',
-                }}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          </TransitionLink>
 
           <button
             type="button"

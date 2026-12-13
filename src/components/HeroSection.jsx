@@ -3,17 +3,18 @@ import gsap from 'gsap';
 import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { useI18n } from '../i18n/I18nContext';
+import { TransitionLink, usePageTransition } from '../context/TransitionContext';
 
 const THINK_BIG_TEXT = 'THINK BIG.';
 
 export default function HeroSection() {
   const { settings, openContact } = useSite();
   const { t } = useI18n();
+  const { lenisRef } = usePageTransition();
   const sectionRef = useRef(null);
   const parallaxImgRef = useRef(null);
   const shapeLeftRef = useRef(null);
   const shapeRightRef = useRef(null);
-  const badgeFloatRef = useRef(null);
   const thinkBigRef = useRef(null);
   const charRefs = useRef([]);
   const [magnifying, setMagnifying] = useState(false);
@@ -48,13 +49,6 @@ export default function HeroSection() {
         ease: 'power3.out',
         delay: 0.35,
       });
-
-      gsap.from('.hero-stroke-draw', {
-        strokeDashoffset: 1300,
-        duration: 1.4,
-        ease: 'power2.out',
-        delay: 0.25,
-      });
     }, sectionRef);
 
     // Subtle desktop cursor parallax
@@ -69,10 +63,10 @@ export default function HeroSection() {
 
       if (parallaxImgRef.current) {
         gsap.to(parallaxImgRef.current, {
-          x: nx * 24,
-          y: ny * 18,
-          rotateY: nx * 5,
-          rotateX: -ny * 4,
+          x: nx * 20,
+          y: ny * 14,
+          rotateY: nx * 4,
+          rotateX: -ny * 3,
           duration: 0.8,
           ease: 'power2.out',
         });
@@ -92,14 +86,6 @@ export default function HeroSection() {
           y: -ny * 26,
           scale: 1 + Math.abs(nx) * 0.06,
           duration: 0.9,
-          ease: 'power2.out',
-        });
-      }
-      if (badgeFloatRef.current) {
-        gsap.to(badgeFloatRef.current, {
-          x: -nx * 16,
-          y: ny * 16,
-          duration: 0.7,
           ease: 'power2.out',
         });
       }
@@ -145,7 +131,12 @@ export default function HeroSection() {
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (!el) return;
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(el, { duration: 1.8 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -198,55 +189,6 @@ export default function HeroSection() {
         }}
       />
 
-      {/* Left & Right Signature Stroke Loops (inspired by two26.studio) */}
-      <svg
-        viewBox="0 0 229 599"
-        fill="none"
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          left: '-30px',
-          top: '18%',
-          width: 'clamp(110px, 12vw, 190px)',
-          pointerEvents: 'none',
-          opacity: 0.9,
-        }}
-      >
-        <path
-          className="hero-stroke-draw"
-          d="M15 20 C 190 95, 220 260, 75 315 C -35 355, 165 440, 125 580"
-          stroke="#FF2E8B"
-          strokeWidth="26"
-          strokeLinecap="round"
-          strokeDasharray="1300"
-          strokeDashoffset="0"
-        />
-      </svg>
-
-      <svg
-        viewBox="0 0 354 487"
-        fill="none"
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          right: '-24px',
-          top: '20%',
-          width: 'clamp(130px, 16vw, 240px)',
-          pointerEvents: 'none',
-          opacity: 0.9,
-        }}
-      >
-        <path
-          className="hero-stroke-draw"
-          d="M250.687 12.2982C192.69 52.7982 114.69 199.814 245.687 315.798C376.684 431.783 364.19 140.889 235.187 83.2982C153.19 46.6926 54.8365 106.798 30.1893 172.298C-59.5565 410.798 277.687 471.798 277.687 471.798"
-          stroke="#D8FF00"
-          strokeWidth="24"
-          strokeLinecap="round"
-          strokeDasharray="1300"
-          strokeDashoffset="0"
-        />
-      </svg>
-
       <div className="container" style={{ position: 'relative', zIndex: 3 }}>
         {/* Center Display Typography with Tilted Overlapping Pills */}
         <div style={{ textAlign: 'center', maxWidth: 1120, margin: '0 auto', position: 'relative' }}>
@@ -269,7 +211,7 @@ export default function HeroSection() {
           <h1
             className="font-display"
             style={{
-              fontSize: 'clamp(3.3rem, 9.6vw, 8.2rem)',
+              fontSize: 'clamp(2.55rem, 9.4vw, 8.2rem)',
               margin: 0,
               color: 'var(--ink-light)',
               letterSpacing: '-0.025em',
@@ -321,105 +263,60 @@ export default function HeroSection() {
             </span>
           </div>
         </div>
+      </div>
 
-        {/* Layered Photographic Composition + Story & Action Bar */}
-        <div
-          style={{
-            marginTop: 'clamp(28px, 4vw, 48px)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 28,
-            alignItems: 'center',
-          }}
-        >
-          {/* Layered Visual Frame */}
+      {/* Hero Showcase Video */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          marginTop: 'clamp(24px, 4vw, 44px)',
+          padding: 'clamp(4px, 1.5vw, 16px) 0',
+        }}
+      >
+        <div style={{ position: 'relative', zIndex: 2, width: '100%', padding: '0 clamp(12px, 3vw, 48px)' }}>
           <div
             className="hero-stagger-media"
-            style={{ position: 'relative', perspective: 1000 }}
+            style={{
+              position: 'relative',
+              perspective: 1000,
+              maxWidth: 'min(1260px, 94vw)',
+              margin: '0 auto',
+            }}
           >
             <div
               ref={parallaxImgRef}
               style={{
                 position: 'relative',
-                borderRadius: 28,
                 overflow: 'hidden',
-                border: '2px solid rgba(255, 46, 139, 0.45)',
-                boxShadow: '0 26px 70px rgba(0, 0, 0, 0.65)',
-                background: '#141418',
-                aspectRatio: '16 / 10',
+                background: 'transparent',
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 92% 90% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.7) 82%, transparent 100%)',
+                maskImage:
+                  'radial-gradient(ellipse 92% 90% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.7) 82%, transparent 100%)',
               }}
             >
-              <img
-                src="/images/hero-collage.jpg"
-                alt="2ofUs Studio creative craft composition"
-                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                loading="eager"
-              />
-              <div
+              <video
+                src="/videos/hero-showcase.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-label="2ofUs Studio creative craft showcase video"
                 style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(180deg, rgba(10,10,12,0) 45%, rgba(10,10,12,0.82) 100%)',
+                  width: '100%',
+                  minHeight: 'clamp(210px, 50vw, 700px)',
+                  maxHeight: '78svh',
+                  display: 'block',
+                  objectFit: 'cover',
                 }}
               />
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 18,
-                  bottom: 16,
-                  right: 18,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-end',
-                  gap: 10,
-                }}
-              >
-                <span className="font-mono-tag" style={{ color: 'var(--chartreuse)' }}>
-                  2ofUs · Brand & Digital Lab
-                </span>
-                <span
-                  style={{
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
-                    padding: '4px 10px',
-                    borderRadius: 999,
-                    background: 'rgba(255,46,139,0.9)',
-                    color: '#fff',
-                  }}
-                >
-                  Restaurants · Salons · Retail · Fashion
-                </span>
-              </div>
-            </div>
-
-            {/* Secondary Layered Floating Card */}
-            <div
-              ref={badgeFloatRef}
-              className="hide-mobile"
-              style={{
-                position: 'absolute',
-                top: -18,
-                right: -12,
-                background: '#0A0A0C',
-                border: '1.5px solid var(--chartreuse)',
-                borderRadius: 18,
-                padding: '12px 16px',
-                boxShadow: '0 14px 36px rgba(0,0,0,0.5)',
-                maxWidth: 210,
-              }}
-            >
-              <div className="font-mono-tag" style={{ color: 'var(--pink)', fontSize: '0.68rem' }}>
-                Built for India
-              </div>
-              <div style={{ fontWeight: 700, fontSize: '0.86rem', marginTop: 3 }}>
-                WhatsApp · Google Maps · Mobile-First
-              </div>
             </div>
           </div>
 
-          {/* Right Narrative + Hero CTAs */}
-          <div style={{ maxWidth: 520, justifySelf: 'center' }}>
+          {/* Centered Narrative + Hero CTAs Below Video */}
+          <div className="container" style={{ maxWidth: 680, margin: 'clamp(24px, 4vw, 38px) auto 0', textAlign: 'center' }}>
             <p
               style={{
                 fontSize: 'clamp(1.02rem, 1.35vw, 1.24rem)',
@@ -431,18 +328,18 @@ export default function HeroSection() {
               {settings.heroSubtext || t.hero.subtext}
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-              <button
-                type="button"
-                onClick={() => scrollToSection('demos')}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'center' }}>
+              <TransitionLink
+                to="/work"
+                transitionColor="#D8FF00"
                 className="cta-pill cta-pill--chartreuse"
-                data-cursor="TRY IT"
+                data-cursor="VIEW WORK"
               >
                 <span className="cta-pill__label">{t.hero.primaryCta}</span>
                 <span className="cta-pill__badge">
                   <ArrowUpRight size={16} />
                 </span>
-              </button>
+              </TransitionLink>
 
               <button
                 type="button"
@@ -458,37 +355,38 @@ export default function HeroSection() {
             </div>
 
             {/* Scroll Indicator */}
-            <button
-              type="button"
-              onClick={() => scrollToSection('focus')}
-              style={{
-                marginTop: 28,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--ink-muted)',
-                padding: 0,
-              }}
-            >
-              <span
+            <div style={{ marginTop: 26 }}>
+              <button
+                type="button"
+                onClick={() => scrollToSection('focus')}
                 style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: '50%',
-                  border: '1px solid rgba(255,255,255,0.22)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  color: 'var(--chartreuse)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--ink-muted)',
+                  padding: 0,
                 }}
               >
-                <ArrowDown size={14} />
-              </span>
-              <span className="font-mono-tag" style={{ fontSize: '0.72rem' }}>
-                {t.hero.scrollHint}
-              </span>
-            </button>
+                <span
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: '50%',
+                    border: '1px solid rgba(255,255,255,0.22)',
+                    display: 'grid',
+                    placeItems: 'center',
+                    color: 'var(--chartreuse)',
+                  }}
+                >
+                  <ArrowDown size={14} />
+                </span>
+                <span className="font-mono-tag" style={{ fontSize: '0.72rem' }}>
+                  {t.hero.scrollHint}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

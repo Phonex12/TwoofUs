@@ -8,9 +8,26 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-jet);
   color: var(--ink-light);
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -21,7 +38,7 @@ body {
   line-height: 1.55;
   background-color: var(--bg-jet);
   color: var(--ink-light);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -347,10 +364,6 @@ button {
   animation: marqueeSlide 32s linear infinite;
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
 /* Selected Works 3D Clip-Mask Card & Hot Pink Brush Stroke Fill -> Masked Image Reveal */
 .work-card-mask {
   border-radius: 28px;
@@ -408,7 +421,27 @@ button {
 
 .testimonial-deck-card {
   grid-area: 1 / 1;
-  transition: transform 0.5s var(--ease-out-expo), opacity 0.4s ease;
+  transition: transform 0.55s var(--ease-out-expo), opacity 0.4s ease;
+}
+
+@keyframes cardPopFromBottom {
+  0% {
+    transform: translate3d(0, 120px, 0) rotate(5deg) scale(0.9);
+    opacity: 0.88;
+  }
+  58% {
+    transform: translate3d(0, -22px, 0) rotate(-1.2deg) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.testimonial-deck-card.is-popping {
+  transition: none !important;
+  animation: cardPopFromBottom 0.62s var(--ease-out-expo) forwards;
 }
 
 /* THINK BIG Magnifier Character Styles */
@@ -444,7 +477,235 @@ button {
   }
 }
 
+/* This Is Our Thing — Scroll-Filled Winding Capabilities */
+.our-thing-desktop {
+  display: block;
+}
+
+.our-thing-mobile {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .our-thing-desktop {
+    display: none !important;
+  }
+  .our-thing-mobile {
+    display: block !important;
+  }
+}
+
+.our-thing-node .our-thing-title {
+  color: rgba(255, 46, 139, 0.32);
+  transition: color 0.45s var(--ease-out-expo);
+}
+
+.our-thing-node .our-thing-icon {
+  opacity: 0.35;
+  transform: scale(0.84) rotate(-6deg);
+  transition: opacity 0.45s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+
+.our-thing-node .our-thing-pill {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out-expo), box-shadow 0.45s ease;
+}
+
+.our-thing-node.is-reached .our-thing-title {
+  color: var(--pink);
+}
+
+.our-thing-node.is-reached .our-thing-icon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.our-thing-node.is-reached .our-thing-pill {
+  opacity: 1;
+}
+
+/* Capabilities Floating Wall (About Page) */
+@keyframes capFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes capFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(1.5deg);
+  }
+  50% {
+    transform: translate3d(-12px, 12px, 0) rotate(-2.2deg);
+  }
+}
+
+@keyframes capFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12px, 10px, 0) rotate(1.8deg);
+  }
+  66% {
+    transform: translate3d(-8px, -12px, 0) rotate(-1.6deg);
+  }
+}
+
+.capability-float-wrap {
+  display: inline-flex;
+  position: relative;
+  will-change: transform;
+}
+
+.capability-float-wrap--0 {
+  animation: capFloatA 13s ease-in-out infinite;
+}
+
+.capability-float-wrap--1 {
+  animation: capFloatB 15.5s ease-in-out infinite;
+}
+
+.capability-float-wrap--2 {
+  animation: capFloatC 17s ease-in-out infinite;
+}
+
+.capability-float-wrap:hover {
+  z-index: 20;
+}
+
+.capability-float-pill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  background: rgba(10, 10, 12, 0.72);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition:
+    transform 0.65s var(--ease-out-expo),
+    color 0.45s ease,
+    box-shadow 0.65s var(--ease-out-expo);
+}
+
+.capability-float-pill .cap-scribble-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.capability-float-pill .cap-scribble-path {
+  stroke-dasharray: 230;
+  stroke-dashoffset: 230;
+  stroke-width: 0;
+  transition: stroke-dashoffset 0.95s var(--ease-out-expo), stroke-width 0.45s ease;
+}
+
+.capability-float-pill:hover .cap-scribble-path {
+  stroke-dashoffset: 0;
+  stroke-width: 28;
+}
+
+.capability-float-pill__label {
+  position: relative;
+  z-index: 1;
+}
+
+.capability-float-pill:hover {
+  transform: scale(1.24);
+}
+
+.capability-float-pill--pink {
+  border: 1.5px solid var(--pink);
+  color: #f7f4ef;
+}
+
+.capability-float-pill--pink .cap-scribble-svg {
+  color: var(--pink);
+}
+
+.capability-float-pill--pink:hover {
+  color: #ffffff;
+  box-shadow: 0 14px 36px rgba(255, 46, 139, 0.45);
+}
+
+.capability-float-pill--chartreuse {
+  border: 1.5px solid var(--chartreuse);
+  color: var(--chartreuse);
+}
+
+.capability-float-pill--chartreuse .cap-scribble-svg {
+  color: var(--chartreuse);
+}
+
+.capability-float-pill--chartreuse:hover {
+  color: #0a0a0c;
+  box-shadow: 0 14px 36px rgba(216, 255, 0, 0.38);
+}
+
+/* About Page — Studio Rules Single-Open Accordion */
+.studio-rule-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.55s var(--ease-out-expo),
+    opacity 0.4s ease;
+}
+
+.studio-rule-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.studio-rule-panel__inner {
+  overflow: hidden;
+}
+
 /* Responsive Utility Tweaks */
+.faq-sticky-col,
+.case-sticky-col {
+  position: static;
+}
+
+.focus-pill-overlay--0 {
+  top: 18%;
+  left: 56%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+}
+
+.focus-pill-overlay--1 {
+  top: 52%;
+  left: 26%;
+  transform: translate(-50%, -50%) rotate(4deg);
+}
+
+.focus-pill-overlay--2 {
+  top: 82%;
+  left: 68%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  border: 1.5px solid var(--pink);
+}
+
+@media (min-width: 769px) {
+  .faq-sticky-col,
+  .case-sticky-col {
+    position: sticky;
+    top: 100px;
+  }
+}
+
 @media (max-width: 1180px) {
   .hide-compact-desktop {
     display: none !important;
@@ -454,6 +715,57 @@ button {
 @media (max-width: 768px) {
   .hide-mobile {
     display: none !important;
+  }
+
+  .capability-float-pill {
+    padding: 9px 16px;
+    font-size: 0.84rem;
+  }
+
+  .capability-float-pill:hover {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 639px) {
+  .focus-pill-overlay--0 {
+    top: 16%;
+    left: 52%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+
+  .focus-pill-overlay--1 {
+    top: 50%;
+    left: 46%;
+    transform: translate(-50%, -50%) rotate(3.5deg);
+  }
+
+  .focus-pill-overlay--2 {
+    top: 84%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-2.5deg);
+  }
+
+  .focus-pill-overlay {
+    font-size: 0.68rem !important;
+    padding: 0.34em 0.8em !important;
+    max-width: calc(100vw - 36px);
+  }
+
+  .tilted-pill {
+    font-size: 0.76rem;
+    padding: 0.38em 0.9em;
+  }
+
+  .cta-pill {
+    font-size: 0.84rem;
+    gap: 10px;
+    padding: 5px 5px 5px 15px;
+  }
+
+  .cta-pill__badge {
+    width: 28px;
+    height: 28px;
   }
 }
 

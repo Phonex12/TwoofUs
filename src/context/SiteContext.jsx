@@ -5,18 +5,18 @@ const SiteContext = createContext(null);
 const FALLBACK_SETTINGS = {
   brandName: '2ofUs',
   tagline: 'SMALL BUSINESSES. BIG DIGITAL PRESENCE.',
-  whatsappNumber: '919820002260',
-  phoneDisplay: '+91 98200 02260',
+  whatsappNumber: '918793818185',
+  phoneDisplay: '+91 8793818185',
   email: 'hello@2ofus.studio',
-  city: 'Mumbai · Pune · Bengaluru · India',
+  city: 'Remote Creative Studio',
   studioHours: 'Mon–Sat · 10:00 – 19:00 IST',
   heroHeadline: 'WE HELP SMALL BUSINESSES THINK BIG.',
   heroSubtext:
     'Boutique branding, interactive websites, digital menus, and local visibility engineered for ambitious Indian businesses.',
   focusStatement:
-    'We believe local businesses deserve the same craft, strategy, and visual audacity as global brands. No templates. No bloat. Just work that turns walk-by traffic into loyal regulars.',
+    "We believe creative work needs focus. That's why we keep our team tight and our involvement high, so every project gets our full attention. We build brands from scratch or make them better.",
   footerHeadline: "Enough scrolling. Let's build yours.",
-  googleMapsUrl: 'https://maps.google.com/?q=Bandra+West+Mumbai+Maharashtra',
+  googleMapsUrl: '',
   instagramUrl: 'https://instagram.com/',
   linkedinUrl: 'https://linkedin.com/',
   showVerifiedLogos: false,
@@ -71,7 +71,7 @@ export function SiteProvider({ children }) {
 
   const buildWhatsAppUrl = useCallback(
     (customMessage) => {
-      const num = (content.settings?.whatsappNumber || '919820002260').replace(/[^0-9]/g, '');
+      const num = (content.settings?.whatsappNumber || '918793818185').replace(/[^0-9]/g, '');
       const text = encodeURIComponent(
         customMessage ||
           "Hi 2ofUs! I'd love to discuss building a stronger digital presence for my business."

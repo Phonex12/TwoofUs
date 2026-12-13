@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '../i18n/I18nContext';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STEPS = [
   {
@@ -37,12 +41,36 @@ const STEPS = [
 export default function ProcessTimeline() {
   const { t } = useI18n();
   const [activeIdx, setActiveIdx] = useState(0);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.process-step-card', {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.process-step-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const progressPct = ((activeIdx + 1) / STEPS.length) * 100;
 
   return (
     <section
       id="process"
+      ref={sectionRef}
       style={{
         padding: 'clamp(72px, 9vw, 120px) 0',
         background: 'rgba(20, 20, 24, 0.85)',
@@ -99,6 +127,7 @@ export default function ProcessTimeline() {
 
         {/* Interactive 6-Step Grid */}
         <div
+          className="process-step-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
@@ -112,6 +141,7 @@ export default function ProcessTimeline() {
               <button
                 key={st.num}
                 type="button"
+                className="process-step-card"
                 onClick={() => setActiveIdx(idx)}
                 style={{
                   textAlign: 'left',

@@ -17,7 +17,7 @@ export const translations = {
       headline: 'WE HELP SMALL BUSINESSES THINK BIG.',
       subtext:
         'Bespoke branding, interactive websites, digital menus, and local discoverability built for ambitious restaurants, salons, shops, and fashion labels.',
-      primaryCta: 'Explore Live Demos',
+      primaryCta: 'Explore Our Work',
       secondaryCta: "Let's Talk",
       scrollHint: 'Scroll to explore',
     },
@@ -40,7 +40,7 @@ export const translations = {
     footer: {
       headline: "Okay, that's enough website.",
       subtext: 'Handmade with obsession for local Indian businesses.',
-      cities: 'Serving Mumbai · Pune · Bengaluru · Delhi NCR · Pan-India',
+      cities: 'Remote Creative Studio · Working Worldwide',
     },
   },
   hi: {
@@ -61,7 +61,7 @@ export const translations = {
       headline: 'WE HELP SMALL BUSINESSES THINK BIG.',
       subtext:
         'रेस्टोरेंट, सैलून, रिटेल शॉप और फैशन ब्रांड्स के लिए कस्टम वेबसाइट, डिजिटल मेनू, ब्रांडिंग और WhatsApp कनेक्शन।',
-      primaryCta: 'लाइव डेमो देखें',
+      primaryCta: 'हमारे प्रोजेक्ट्स देखें',
       secondaryCta: 'बात करें',
       scrollHint: 'नीचे स्क्रॉल करें',
     },
@@ -84,7 +84,7 @@ export const translations = {
     footer: {
       headline: 'चलिए अब आपका ब्रांड बनाते हैं।',
       subtext: 'भारतीय स्थानीय व्यवसायों के लिए विशेष रूप से तैयार।',
-      cities: 'मुंबई · पुणे · बेंगलुरु · दिल्ली NCR · पूरे भारत में',
+      cities: 'रिमोट क्रिएटिव स्टूडियो',
     },
   },
   mr: {
@@ -105,7 +105,7 @@ export const translations = {
       headline: 'WE HELP SMALL BUSINESSES THINK BIG.',
       subtext:
         'रेस्टॉरंट्स, सलून, दुकाने आणि फॅशन ब्रँड्ससाठी आकर्षक वेबसाइट्स, डिजिटल मेनू, ब्रँडिंग आणि WhatsApp अनुभव.',
-      primaryCta: 'लाइव्ह डेमो पहा',
+      primaryCta: 'आमचे प्रकल्प पहा',
       secondaryCta: 'संपर्क साधा',
       scrollHint: 'खाली स्क्रोल करा',
     },
@@ -128,7 +128,7 @@ export const translations = {
     footer: {
       headline: 'चला, तुमचा ब्रँड डिजिटल करूया.',
       subtext: 'भारतातील स्थानिक व्यवसायांसाठी खास तयार केलेले.',
-      cities: 'मुंबई · पुणे · बेंगळुरू · दिल्ली NCR · संपूर्ण भारत',
+      cities: 'रिमोट क्रिएटिव्ह स्टुडिओ',
     },
   },
 };

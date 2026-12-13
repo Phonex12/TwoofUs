@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { usePageTransition } from '../context/TransitionContext';
 
 export default function StickyConversion() {
   const { openContact, buildWhatsAppUrl } = useSite();
+  const { lenisRef } = usePageTransition();
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -13,7 +15,11 @@ export default function StickyConversion() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (lenisRef?.current) {
+      lenisRef.current.scrollTo(0, { duration: 1.8 });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (

@@ -30,8 +30,8 @@ export default function CurvedMarquee() {
     <div
       style={{
         position: 'relative',
-        marginTop: '-34px',
-        marginBottom: '-24px',
+        marginTop: '-24px',
+        marginBottom: '-16px',
         zIndex: 4,
         overflow: 'hidden',
         pointerEvents: 'none',
@@ -39,22 +39,22 @@ export default function CurvedMarquee() {
       aria-hidden="true"
     >
       <svg
-        viewBox="0 0 1440 240"
+        viewBox="0 0 1440 320"
         preserveAspectRatio="xMidYMid meet"
         style={{ width: '100%', height: 'auto', display: 'block', overflow: 'visible' }}
       >
         <defs>
           <path
             id="twoofus-marquee-curve"
-            d="M-60 205 C 260 95, 560 72, 840 70 C 1100 68, 1290 88, 1520 120 L 5000 420"
+            d="M-60 240 C 260 130, 560 107, 840 105 C 1100 103, 1290 123, 1520 155 L 5000 455"
             fill="none"
           />
         </defs>
 
         <path
-          d="M-60 205 C 260 95, 560 72, 840 70 C 1100 68, 1290 88, 1520 120"
+          d="M-60 240 C 260 130, 560 107, 840 105 C 1100 103, 1290 123, 1520 155"
           stroke="#FF2E8B"
-          strokeWidth="92"
+          strokeWidth="148"
           strokeLinecap="round"
           fill="none"
         />
@@ -62,7 +62,7 @@ export default function CurvedMarquee() {
         <text
           fill="#0A0A0C"
           fontFamily="Barlow Condensed, sans-serif"
-          fontSize="50"
+          fontSize="82"
           fontWeight="900"
           letterSpacing="2"
           dominantBaseline="central"

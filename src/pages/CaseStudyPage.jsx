@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle2, Layers, Monitor, Smartphone } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { TransitionLink } from '../context/TransitionContext';
 import { ProjectCard } from '../components/SelectedWorks';
 
 export default function CaseStudyPage() {
@@ -48,12 +49,12 @@ export default function CaseStudyPage() {
           <h1 className="font-display" style={{ fontSize: '3.5rem', margin: '0 0 12px' }}>
             PROJECT NOT FOUND
           </h1>
-          <Link to="/work" className="cta-pill cta-pill--chartreuse">
+          <TransitionLink to="/work" transitionColor="#D8FF00" className="cta-pill cta-pill--chartreuse">
             <span className="cta-pill__label">Back to All Work</span>
             <span className="cta-pill__badge">
               <ArrowUpRight size={15} />
             </span>
-          </Link>
+          </TransitionLink>
         </div>
       </main>
     );
@@ -142,13 +143,13 @@ export default function CaseStudyPage() {
           className="container"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
             gap: 'clamp(28px, 5vw, 56px)',
             alignItems: 'start',
           }}
         >
           {/* Left Sticky Meta + 6. Services Provided */}
-          <div style={{ position: 'sticky', top: 100 }}>
+          <div className="case-sticky-col">
             <div className="font-mono-tag" style={{ color: 'var(--pink)', marginBottom: 8 }}>
               Project Overview
             </div>
@@ -286,7 +287,7 @@ export default function CaseStudyPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               gap: 28,
               alignItems: 'center',
             }}
@@ -399,7 +400,7 @@ export default function CaseStudyPage() {
           <div className="font-mono-tag" style={{ color: 'var(--pink)', marginBottom: 14 }}>
             9. Final Project Gallery
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 18 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 18 }}>
             {(project.gallery_images || []).map((imgUrl, i) => (
               <div
                 key={`${imgUrl}-${i}`}
@@ -438,7 +439,7 @@ export default function CaseStudyPage() {
             <h2 className="font-display" style={{ fontSize: 'clamp(2.4rem, 5vw, 4rem)', margin: '0 0 32px' }}>
               MORE WORKS
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 28 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 28 }}>
               {related.map((rel, idx) => (
                 <ProjectCard key={rel.slug} project={rel} index={idx} />
               ))}
