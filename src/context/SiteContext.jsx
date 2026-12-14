@@ -1,36 +1,25 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import {
+  STATIC_FAQS,
+  STATIC_PROJECTS,
+  STATIC_SETTINGS,
+  STATIC_TESTIMONIALS,
+} from '../../server/staticData.js';
 
 const SiteContext = createContext(null);
 
 const FALLBACK_SETTINGS = {
-  brandName: '2ofUs',
-  tagline: 'SMALL BUSINESSES. BIG DIGITAL PRESENCE.',
-  whatsappNumber: '918793818185',
-  phoneDisplay: '+91 8793818185',
-  email: 'hello@2ofus.studio',
-  city: 'Remote Creative Studio',
-  studioHours: 'Mon–Sat · 10:00 – 19:00 IST',
-  heroHeadline: 'WE HELP SMALL BUSINESSES THINK BIG.',
-  heroSubtext:
-    'Boutique branding, interactive websites, digital menus, and local visibility engineered for ambitious Indian businesses.',
-  focusStatement:
-    "We believe creative work needs focus. That's why we keep our team tight and our involvement high, so every project gets our full attention. We build brands from scratch or make them better.",
-  footerHeadline: "Enough scrolling. Let's build yours.",
-  googleMapsUrl: '',
-  instagramUrl: 'https://instagram.com/',
-  linkedinUrl: 'https://linkedin.com/',
-  showVerifiedLogos: false,
-  verifiedLogos: [],
+  ...STATIC_SETTINGS,
 };
 
 export function SiteProvider({ children }) {
   const [content, setContent] = useState({
     settings: FALLBACK_SETTINGS,
-    projects: [],
+    projects: STATIC_PROJECTS,
     services: [],
     packages: [],
-    faqs: [],
-    testimonials: [],
+    faqs: STATIC_FAQS,
+    testimonials: STATIC_TESTIMONIALS,
   });
   const [loading, setLoading] = useState(true);
   const [contactOpen, setContactOpen] = useState(false);
@@ -43,11 +32,14 @@ export function SiteProvider({ children }) {
       const data = await res.json();
       setContent({
         settings: { ...FALLBACK_SETTINGS, ...(data.settings || {}) },
-        projects: data.projects || [],
+        projects: Array.isArray(data.projects) && data.projects.length ? data.projects : STATIC_PROJECTS,
         services: data.services || [],
         packages: data.packages || [],
-        faqs: data.faqs || [],
-        testimonials: data.testimonials || [],
+        faqs: Array.isArray(data.faqs) && data.faqs.length ? data.faqs : STATIC_FAQS,
+        testimonials:
+          Array.isArray(data.testimonials) && data.testimonials.length
+            ? data.testimonials
+            : STATIC_TESTIMONIALS,
       });
     } catch {
       // Keep fallback settings if backend not reachable momentarily
