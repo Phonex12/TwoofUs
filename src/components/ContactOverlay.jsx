@@ -148,7 +148,13 @@ export default function ContactOverlay() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = { error: 'Server error while submitting enquiry. Please try again or reach us on WhatsApp.' };
+      }
       if (!res.ok) {
         throw new Error(data.error || 'Could not submit enquiry.');
       }
